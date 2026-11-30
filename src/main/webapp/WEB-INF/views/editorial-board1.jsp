@@ -853,6 +853,10 @@ body {
     }
 }
 
+.profile-card p {
+    font-size: 16px;
+    line-height: 1.7;
+}
 </style>
 
 </head>

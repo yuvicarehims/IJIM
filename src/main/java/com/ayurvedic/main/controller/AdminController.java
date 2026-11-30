@@ -1520,7 +1520,7 @@ public class AdminController {
 			 * "uploads";
 			 */
 
-			String uploadDir = "/opt/tomcat10/webapps_ijim/ijim/galleryimage/";
+			String uploadDir = "/opt/tomcat10/webapps_ijim/ijim/galleryimage";
 
 			File dir = new File(uploadDir);
 

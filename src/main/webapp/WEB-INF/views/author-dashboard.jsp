@@ -1065,7 +1065,7 @@
             </div>
             <div class="d-flex align-items-center">
                 <div class="fw-bold text-end me-4 d-none d-md-block" style="color: var(--gold);">
-                    <i class="fas fa-barcode"></i> <strong class="fs-6">IIFS Impact Factor: 6.0 </strong> 
+                    <i class="fas fa-barcode"></i> <strong class="fs-6">ISSN: 2582-7634 </strong> 
                 </div>
                 <c:if test="${not empty sessionScope.username}">
                     <div class="user-info">
