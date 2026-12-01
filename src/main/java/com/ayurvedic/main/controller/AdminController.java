@@ -244,16 +244,41 @@ public class AdminController {
 				.count();
 		long reviewedSubmissions = submissions.stream().filter(s -> s.getStatus() == Submission.Status.REVIEWED)
 				.count();
+		
+		
+		
 
 		// ✅ FIX: Published count should come from PublishedArticleRepository, not
 		// submissions
 		long publishedSubmissions = submissions.stream().filter(s -> s.getStatus() == Submission.Status.PUBLISHED)
 				.count();
+		
+		
+
+		long total = submissions.size();
+
+		long reviewCount = submissions.stream()
+				.filter(s -> s.getStatus() == Submission.Status.UNDER_REVIEW
+						|| s.getStatus() == Submission.Status.SUBMITTED || s.getStatus() == Submission.Status.REVIEWED)
+				.count();
+		long editingCount = submissions.stream().filter(s -> s.getStatus() == Submission.Status.UNDER_EDITING).count();
+		long acceptedCount = submissions.stream().filter(
+				s -> s.getStatus() == Submission.Status.UNDER_ACCEPTED || s.getStatus() == Submission.Status.APPROVED)
+				.count();
+		long publishedCount = submissions.stream().filter(
+				s -> s.getStatus() == Submission.Status.UNDER_PUBLISHED || s.getStatus() == Submission.Status.PUBLISHED)
+				.count();
+		long rejectedCount = submissions.stream().filter(
+				s -> s.getStatus() == Submission.Status.UNDER_REJECTED || s.getStatus() == Submission.Status.REJECTED)
+				.count();
+
 		model.addAttribute("submissions", submissions);
-		model.addAttribute("totalSubmissions", totalSubmissions);
-		model.addAttribute("pendingSubmissions", pendingSubmissions);
-		model.addAttribute("reviewedSubmissions", reviewedSubmissions);
-		model.addAttribute("publishedSubmissions", publishedSubmissions);
+		model.addAttribute("totalSubmissions", total);
+		model.addAttribute("reviewSubmissions", reviewCount);
+		model.addAttribute("editingSubmissions", editingCount);
+		model.addAttribute("acceptedSubmissions", acceptedCount);
+		model.addAttribute("publishedSubmissions", publishedCount);
+		model.addAttribute("rejectedSubmissions", rejectedCount);
 
 		return "admin-dashboard";
 	}

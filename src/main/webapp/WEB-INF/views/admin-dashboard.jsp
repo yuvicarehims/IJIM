@@ -271,12 +271,10 @@ body {
 
 .stat-card {
 	background: var(--paper);
-	padding: 1.5rem;
+	padding: 1rem 1.25rem;
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
-	display: flex;
-	align-items: center;
-	transition: transform 0.3s, box-shadow 0.3s;
+	text-align: center;
 	border: 1px solid var(--light-gray);
 }
 
@@ -1343,7 +1341,7 @@ html, body {
 		</div>
 
 		<!-- Stats Cards -->
-		<div class="stats-cards">
+	<%-- 	<div class="stats-cards">
 			<div class="stat-card">
 				<div class="stat-icon total">
 					<i class="fas fa-file-alt"></i>
@@ -1392,7 +1390,55 @@ html, body {
 					</div>
 				</div>
 			</div>
-		</div>
+		</div> --%>
+		
+		
+		
+		
+		<div class="row g-2 g-md-3 mb-3">
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
+					<div class="stat-card h-100">
+						<div class="stat-number">${totalSubmissions}</div>
+						<div class="stat-label">Total Submissions</div>
+					</div>
+				</div>
+
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
+					<div class="stat-card h-100">
+						<div class="stat-number">${reviewSubmissions}</div>
+						<div class="stat-label">Review</div>
+					</div>
+				</div>
+
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
+					<div class="stat-card h-100">
+						<div class="stat-number">${editingSubmissions}</div>
+						<div class="stat-label">Editing</div>
+					</div>
+				</div>
+
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
+					<div class="stat-card h-100">
+						<div class="stat-number">${acceptedSubmissions}</div>
+						<div class="stat-label">Accepted</div>
+					</div>
+				</div>
+
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
+					<div class="stat-card h-100">
+						<div class="stat-number">${publishedSubmissions}</div>
+						<div class="stat-label">Published</div>
+					</div>
+				</div>
+
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
+					<div class="stat-card h-100">
+						<div class="stat-number">${rejectedSubmissions}</div>
+						<div class="stat-label">Rejected</div>
+					</div>
+				</div>
+			</div>
+		
 
 		<!-- Submissions Table -->
 		<!--<div class="content-area">

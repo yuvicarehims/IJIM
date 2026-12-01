@@ -1065,7 +1065,7 @@
             </div>
             <div class="d-flex align-items-center">
                 <div class="fw-bold text-end me-4 d-none d-md-block" style="color: var(--gold);">
-                    <i class="fas fa-barcode"></i> <strong class="fs-6">ISSN: 2582-7634 </strong> 
+                   <strong class="fs-6">ISSN: 2582-7634 </strong> 
                 </div>
                 <c:if test="${not empty sessionScope.username}">
                     <div class="user-info">
@@ -1510,9 +1510,9 @@
                <div class="col-lg-4 mb-4">
                     <h5>Contact</h5>
                     <ul class="footer-links">
-                        <li><i class="fas fa-envelope me-2"></i> <a href="mailto:editor@ayuscript.com">natureayurvedjournal@gmail.com</a></li>
+                        <li><i class="fas fa-envelope me-2"></i> <a href="mailto:editor@ayuscript.com"> ijimjournal1@gmail.com</a></li>
                         <li><i class="fas fa-globe me-2"></i> <a href="http://www.ayuscript.com/">natureayurved.com</a></li>
-                        <li><i class="fas fa-barcode me-2"></i> ISSN: 0000-0000</li>
+                        <li><i class="fas fa-barcode me-2"></i> ISSN: 2582-7634</li>
                     </ul>
                 </div>
             </div>

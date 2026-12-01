@@ -36,21 +36,27 @@
 
 <style>
 .article-item {
-	position: relative;
+    position: relative !important;
+    box-sizing: border-box;
+    padding-top: 45px !important;
 }
 
 .page-number {
-	position: absolute;
-	top: 12px;
-	right: 12px;
-	background: #eef2ff;
-	color: #3730a3;
-	padding: 5px 10px;
-	border-radius: 6px;
-	font-size: 12px;
-	font-weight: 600;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    line-height: 1.5;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
 }
-
 :root {
 	--deep-green: rgb(30, 140, 193);
 	--leaf: #2b8a5f;

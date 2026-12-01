@@ -38,15 +38,70 @@
     body { background-color: var(--cream); color: var(--text); line-height: 1.6; display: flex; min-height: 100vh; }
 
     /* Sidebar */
-    .sidebar { width: 250px; background: #387559; color: var(--cream); height: 100vh; position: fixed; transition: all 0.3s; z-index: 1000; box-shadow: var(--shadow); }
-    .sidebar-header { padding: 1.5rem 1rem; border-bottom: 1px solid rgba(251,246,238,0.1); text-align:center; background:#387559; }
-    .sidebar-header h2 { font-size:1.5rem; font-weight:600; color:var(--gold); }
-    .sidebar-menu { padding:1rem 0; height: calc(100vh - 80px); overflow-y:auto; }
-    .sidebar-menu ul { list-style:none; }
-    .sidebar-menu li { margin-bottom:0.5rem; }
-    .sidebar-menu a { display:flex; align-items:center; padding:0.8rem 1.5rem; color: rgba(251,246,238,0.9); text-decoration:none; transition: all 0.3s; }
-    .sidebar-menu a:hover, .sidebar-menu a.active { background: rgba(201,162,90,0.15); color: var(--gold); border-left: 4px solid var(--gold); }
-    .sidebar-menu i { margin-right:0.8rem; font-size:1.2rem; width:20px; text-align:center; }
+   /* Sidebar */
+.sidebar {
+	width: 250px;
+	background: #387559;
+	color: var(--cream);
+	height: 100vh;
+	position: fixed;
+	left: 0;
+	top: 0;
+	transition: all 0.3s ease;
+	z-index: 1000;
+	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.sidebar-header {
+	padding: 1.5rem 1rem;
+	border-bottom: 1px solid rgba(251, 246, 238, 0.1);
+	text-align: center;
+	background: #387559;
+}
+
+.sidebar-header h2 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: var(--gold);
+}
+
+.sidebar-menu {
+	padding: 1rem 0;
+	height: calc(100vh - 80px);
+	overflow-y: auto;
+}
+
+.sidebar-menu ul {
+	list-style: none;
+}
+
+.sidebar-menu li {
+	margin-bottom: 0.5rem;
+}
+
+.sidebar-menu a {
+	display: flex;
+	align-items: center;
+	padding: 0.8rem 1.5rem;
+	color: rgba(251, 246, 238, 0.9);
+	text-decoration: none;
+	transition: all 0.3s;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+	background: rgba(201, 162, 90, 0.15);
+	color: var(--gold);
+	border-left: 4px solid var(--gold);
+}
+
+.sidebar-menu i {
+	margin-right: 0.8rem;
+	font-size: 1.2rem;
+	width: 20px;
+	text-align: center;
+}
 
     /* Main Content */
     .main-content { flex:1; margin-left:250px; padding:1.5rem; transition: all 0.3s; background: var(--cream); }
@@ -121,49 +176,149 @@
 
     .menu-toggle { display:none; position:fixed; top:1rem; left:1rem; z-index:3000; background:var(--deep-green); color:var(--gold); border:none; border-radius:5px; padding:0.5rem; font-size:1.2rem; cursor:pointer; }
     @media (max-width:768px) { .menu-toggle { display:block; } }
+    
+/* Better scrollbar for sidebar */
+.sidebar-menu {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(201, 162, 90, 0.3) transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+	width: 6px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+	background: rgba(201, 162, 90, 0.3);
+	border-radius: 3px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+	background: rgba(201, 162, 90, 0.5);
+}
+
+.sidebar-header {
+    text-align: center;
+    width: 100%;
+}
+
+.sidebar-logo {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.sidebar-header {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.sidebar-logo {
+	width: 55px;
+	height: 55px;
+	object-fit: contain;
+}
+
+.sidebar-header h2 {
+	margin: 0;
+}
+
   </style>
 </head>
 
 <body>
   <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+<!-- Sidebar -->
+	<div class="sidebar" id="sidebar">
+		<div class="sidebar-header">
+			<img src="${pageContext.request.contextPath}/images/IJIMlogo.png"
+				alt="IJIM Logo" class="sidebar-logo">
+			
+		</div>
 
-  <div class="sidebar" id="sidebar">
-    <div class="sidebar-header"><h2>IJIM</h2></div>
-    <nav class="sidebar-menu">
-      <ul>
-        <%-- <li><a href="${pageContext.request.contextPath}/admin/dashboard"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/paper-review" class="active"><i class="fas fa-file-alt"></i> <span>Paper Review</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/conferences"><i class="fas fa-calendar"></i> <span>Conferences</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/editorial-board"><i class="fas fa-users"></i> <span>Editorial Board</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/about-contact"><i class="fas fa-info-circle"></i> <span>About & Contact Us</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/author-login-details"><i class="fas fa-user-lock"></i> <span>Author Login Details</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/manage-content"><i class="fas fa-edit"></i> <span>Page Content</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/submit-article"><i class="fas fa-upload"></i> <span>Submit Article</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/previous-volumes-issues"><i class="fas fa-book"></i> <span>Previous Volumes And Issues</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/contact-enquiries"><i class="fas fa-envelope-open"></i> <span>Contact Enquires</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/visit-website"><i class="fas fa-globe"></i> <span>Visit Website</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/submissions"><i class="fas fa-file"></i> <span>Submissions</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li> --%>
-        
-        <li><a href="${pageContext.request.contextPath}/admin/dashboard"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/paper-review" class="active"><i class="fas fa-file-alt"></i> <span>Paper Review</span></a></li>
-        <%-- <li><a href="${pageContext.request.contextPath}/admin/conferences"><i class="fas fa-calendar"></i> <span>Conferences</span></a></li> --%>
-        <li><a href="${pageContext.request.contextPath}/editorial-board" target="_blank"><i class="fas fa-users"></i> <span>Editorial Board</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/about" target="_blank"><i class="fas fa-info-circle"></i> <span>About & Contact Us</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/author-login-details"><i class="fas fa-user-lock"></i> <span>Author Login Details</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/manage-content"><i class="fas fa-edit"></i> <span>Page Content</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/submit-article"><i class="fas fa-upload"></i> <span>Submit Article</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/previous-volumes-issues"><i class="fas fa-book"></i> <span>Previous Volumes And Issues</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/contact-enquiries"><i class="fas fa-envelope-open"></i> <span>Contact Enquires</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/" target="_blank"><i class="fas fa-globe"></i> <span>Visit Website</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/admin/submissions"><i class="fas fa-file"></i> <span>Submissions</span></a></li>
-        <li><a href="${pageContext.request.contextPath}/logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
-        
-        
-        
-       
-    </nav>
-  </div>
+		<nav class="sidebar-menu">
+			<ul>
+				<li><a
+					href="${pageContext.request.contextPath}/admin/dashboard"
+					> <i class="fas fa-home"></i> <span>Dashboard</span>
+				</a></li>
+
+				<li><a
+					href="${pageContext.request.contextPath}/admin/submissions"> <i
+						class="fas fa-file"></i> <span>Submissions</span>
+				</a></li>
+
+				<li><a
+					href="${pageContext.request.contextPath}/admin/submissions1" class="active"> <i
+						class="fas fa-file-alt"></i> <span>Paper Review</span>
+				</a></li>
+
+
+				<%-- <li><a href="${pageContext.request.contextPath}/admin/conferences"> 
+					<i class="fas fa-calendar"></i> <span>Conferences</span>
+				</a></li> --%>
+
+				<%-- <li><a
+					href="${pageContext.request.contextPath}/editorial-board"
+					target="_blank"> <i class="fas fa-users"></i> <span>Editorial
+							Board</span>
+				</a></li>
+
+				<li><a href="${pageContext.request.contextPath}/about"
+					target="_blank"> <i class="fas fa-info-circle"></i> <span>About
+							& Contact Us</span>
+				</a></li> --%>
+
+				<li><a
+					href="${pageContext.request.contextPath}/admin/author-login-details">
+						<i class="fas fa-user-lock"></i> <span>Author Login Details</span>
+				</a></li>
+
+				<%-- <li><a href="${pageContext.request.contextPath}/admin/manage-content"> 
+					<i class="fas fa-edit"></i> <span>Page Content</span>
+				</a></li>
+
+				<li><a href="${pageContext.request.contextPath}/submitArticle" target="_blank"> 
+					<i class="fas fa-upload"></i> <span>Submit Article</span>
+				</a></li> --%>
+				<li><a
+					href="${pageContext.request.contextPath}/admin/manage-template">
+						<i class="fas fa-edit"></i> <span>PAGE EDIT</span>
+				</a></li>
+				<li><a href="${pageContext.request.contextPath}/admin/gallery" target="_blank">
+						<i class="fas fa-edit"></i> <span>Gallery</span>
+				</a></li>
+
+				<li><a
+					href="${pageContext.request.contextPath}/admin/previous-volumes-issues">
+						<i class="fas fa-book"></i> <span>Previous Volumes And
+							Issues</span>
+				</a></li>
+
+				<li><a
+					href="${pageContext.request.contextPath}/admin/contact-enquiries">
+						<i class="fas fa-envelope-open"></i> <span>Contact Enquires</span>
+				</a></li>
+
+				<li><a href="${pageContext.request.contextPath}/"
+					target="_blank"> <i class="fas fa-globe"></i> <span>Visit
+							Website</span>
+				</a></li>
+
+
+
+				<li><a href="${pageContext.request.contextPath}/logout"> <i
+						class="fas fa-sign-out-alt"></i> <span>Logout</span>
+				</a></li>
+
+			</ul>
+		</nav>
+	</div>
 
   <div class="main-content">
     <div class="top-bar">

@@ -782,7 +782,7 @@ footer span {
 
 .article-item {
     position: relative;
-    overflow: visible;
+    padding-top: 45px; /* Reserve space for page number */
 }
 
 .page-number {
