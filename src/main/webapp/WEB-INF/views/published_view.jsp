@@ -222,7 +222,7 @@ header {
 }
 
 header h1 {
-	font-family: 'Cinzel', serif;
+	/* font-family: 'Cinzel', serif; */
 	font-size: 2.4rem;
 	color: var(--deep-green);
 	margin-bottom: 1rem;

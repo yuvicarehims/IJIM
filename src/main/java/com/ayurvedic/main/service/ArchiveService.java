@@ -74,7 +74,13 @@ public class ArchiveService {
 
                     .computeIfAbsent(year, y -> new TreeMap<>(Comparator.naturalOrder())) // volumes sorted ASC
 
-                    .computeIfAbsent(volume, v -> new TreeMap<>(Comparator.naturalOrder())) // issues sorted ASC
+                    //.computeIfAbsent(volume, v -> new TreeMap<>(Comparator.naturalOrder())) // issues sorted ASC     old code 
+                    
+                    .computeIfAbsent(volume, v -> new TreeMap<>((a, b) -> {     //new code for issue asceding order issue 1 issue 2 beacuse before this issue 1 issue 10
+                        int numA = Integer.parseInt(a.replaceAll("[^0-9]", ""));
+                        int numB = Integer.parseInt(b.replaceAll("[^0-9]", ""));
+                        return Integer.compare(numA, numB);
+                    }))
 
                     .computeIfAbsent(issue, i -> new ArrayList<>())
 

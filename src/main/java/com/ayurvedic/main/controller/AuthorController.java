@@ -170,7 +170,7 @@ public class AuthorController {
         // For Tomcat live server
         String tomcatBase = System.getProperty("catalina.base");
         if (tomcatBase != null && !tomcatBase.isEmpty()) {
-            return tomcatBase + File.separator + "webapps" + File.separator + "uploads" + File.separator;
+            return tomcatBase + File.separator + "webapps_ijim" + File.separator + "uploads" + File.separator;
         }
         // Fallback for local development
         return System.getProperty("user.dir") + File.separator + "uploads" + File.separator;
@@ -262,7 +262,7 @@ public class AuthorController {
             }
             
             // Validate file size
-            if (document.getSize() > 10 * 1024 * 1024) {
+            if (document.getSize() > 50 * 1024 * 1024) {
                 redirectAttributes.addFlashAttribute("message", "File size must be less than 10MB");
                 redirectAttributes.addFlashAttribute("messageType", "danger");
                 return "redirect:/author/dashboard";

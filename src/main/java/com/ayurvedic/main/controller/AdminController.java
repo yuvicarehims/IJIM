@@ -1058,7 +1058,7 @@ public class AdminController {
 		// For Tomcat live server
 		String tomcatBase = System.getProperty("catalina.base");
 		if (tomcatBase != null && !tomcatBase.isEmpty()) {
-			return tomcatBase + File.separator + "webapps" + File.separator + "uploads" + File.separator;
+			return tomcatBase + File.separator + "webapps_ijim" + File.separator + "uploads" + File.separator;
 		}
 		// Fallback for local development
 		return System.getProperty("user.dir") + File.separator + "uploads" + File.separator;
@@ -1684,9 +1684,9 @@ public class AdminController {
 
 			// Path path = Paths.get(pdf.getFilePath());
 
-			// String uploadDir = "/opt/tomcat10/webapps/ijim/pdfdocument";
+			String uploadDir = "/opt/tomcat10/webapps_ijim/ijim/pdfdocument";
 
-			String uploadDir = "C:\\Users\\user\\OneDrive\\Pictures\\ijim\\pdfdocument";
+			//String uploadDir = "C:\\Users\\user\\OneDrive\\Pictures\\ijim\\pdfdocument";
 
 			Path path = Paths.get(uploadDir, pdf.getName());
 

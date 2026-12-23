@@ -620,9 +620,13 @@ keyframes scroll-left { 0% {
 
 
 
+
+
 %
 {
 transform
+
+
 
 
 
@@ -700,7 +704,11 @@ transform
 
 
 
+
+
 translateX
+
+
 
 
 
@@ -776,7 +784,11 @@ translateX
 
 
 
+
+
 -100
+
+
 
 
 
@@ -815,6 +827,8 @@ translateX
 
 %
 )
+
+
 
 
 
@@ -1208,22 +1222,37 @@ translateX
 	<div class="row align-items-end justify-content-center"
 		style="margin: 20px auto; max-width: 1100px;">
 
-		<!-- Year -->
+		<%-- <!-- Year -->
 		<div class="col-md-3 mb-3">
 			<label><b>Year</b></label> <select id="yearSelect"
 				class="form-select">
 				<option value="${selectedYear}" selected>${selectedYear}</option>
 			</select>
+		</div> --%>
+
+		<!-- Year -->
+		<div class="col-md-3 mb-3">
+			<label><b>Year</b></label> <select id="yearSelect" name="year"
+				class="form-select">
+
+				<c:forEach items="${years}" var="y">
+					<option value="${y}"
+						${selectedYear == y.toString() ? 'selected' : ''}>${y}</option>
+				</c:forEach>
+
+			</select>
 		</div>
 
 		<!-- Volume -->
-		<div class="col-md-3 mb-3">
-			<label><b>Volume</b></label> <select id="volumeSelect"
-				class="form-select">
-				<option value="${selectedVolume}" selected>Volume
-					${selectedVolume}</option>
-			</select>
-		</div>
+		<!-- Volume -->
+<div class="col-md-3 mb-3">
+    <label><b>Volume</b></label>
+    <select id="volumeSelect" class="form-select">
+        <option value="${selectedVolume}" selected>
+            ${selectedVolume}
+        </option>
+    </select>
+</div>
 
 		<!-- Issue -->
 		<div class="col-md-3 mb-3">
@@ -1388,25 +1417,33 @@ translateX
 </html>
 
 <script>
-	document
-			.getElementById("issueSelect")
-			.addEventListener(
-					"change",
-					function() {
+document
+.getElementById("issueSelect")
+.addEventListener("change", function() {
 
-						var issue = this.value;
+    var issue = this.value;
+    var year = document.getElementById("yearSelect").value;
+    var volume = document.getElementById("volumeSelect").value;
 
-						var year = document.getElementById("yearSelect").value;
-						var volume = document.getElementById("volumeSelect").value;
+    window.location.href =
+        "${pageContext.request.contextPath}/pdfs?year="
+        + year
+        + "&volume="
+        + encodeURIComponent(volume)
+        + "&issue="
+        + encodeURIComponent(issue);
+});
+	
+	
+	// Year Change
+	document.getElementById("yearSelect")
+	    .addEventListener("change", function() {
 
-						window.location.href = "${pageContext.request.contextPath}/pdfs?year="
-								+ year
-								+ "&volume="
-								+ volume
-								+ "&issue="
-								+ encodeURIComponent(issue);
+	        var year = this.value;
 
-					});
+	        window.location.href =
+	            "${pageContext.request.contextPath}/pdfs?year=" + year;
+	    });
 </script>
 
 

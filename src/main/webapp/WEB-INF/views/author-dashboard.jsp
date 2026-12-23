@@ -1511,7 +1511,7 @@
                     <h5>Contact</h5>
                     <ul class="footer-links">
                         <li><i class="fas fa-envelope me-2"></i> <a href="mailto:editor@ayuscript.com"> ijimjournal1@gmail.com</a></li>
-                        <li><i class="fas fa-globe me-2"></i> <a href="http://www.ayuscript.com/">natureayurved.com</a></li>
+                        <!-- <li><i class="fas fa-globe me-2"></i> <a href="http://www.ayuscript.com/">natureayurved.com</a></li> -->
                         <li><i class="fas fa-barcode me-2"></i> ISSN: 2582-7634</li>
                     </ul>
                 </div>
@@ -1632,7 +1632,7 @@
             const file = documentInput.files[0];
             console.log('File selected:', file.name, 'Size:', file.size);
             
-            const maxSize = 10 * 1024 * 1024; // 10MB
+            const maxSize = 50 * 1024 * 1024; // 10MB
             if (file.size > maxSize) {
                 console.error('File size validation failed:', file.size);
                 alert('File size must be less than 10MB');
